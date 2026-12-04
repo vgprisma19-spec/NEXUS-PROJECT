@@ -5,7 +5,7 @@ name: Build NEXUS APK
     branches:
       - main
     paths:
-      - "nexus-3-de-dez-de-2026-21-24-58.zip"
+      - "nexus-4-de-dez-de-2026-13-45-09.zip"
       - ".github/workflows/build-apk.yml"
   workflow_dispatch: {}
 permissions:
@@ -22,7 +22,7 @@ jobs:
     timeout-minutes: 60
 
     env:
-      SOURCE_ZIP: nexus-3-de-dez-de-2026-21-24-58.zip
+      SOURCE_ZIP: nexus-4-de-dez-de-2026-13-45-09.zip
       SOURCE_DIR: /tmp/nexus-source
 
     steps:
