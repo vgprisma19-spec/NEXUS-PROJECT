@@ -147,6 +147,30 @@ jobs:
             -dname "CN=Android Debug,O=Android,C=US"
           test -s "$SOURCE_DIR/debug.keystore"
 
+      - name: Diagnose native JIT Kotlin symbol
+        shell: bash
+        run: |
+          set -euo pipefail
+          echo "--- NxRuntimeCoordinator.kt ---"
+          COORDINATOR="$(find "$SOURCE_DIR" -type f -name 'NxRuntimeCoordinator.kt' -print -quit)"
+          if [ -n "$COORDINATOR" ]; then
+            nl -ba "$COORDINATOR" | sed -n '1,130p'
+          else
+            echo "::warning::NxRuntimeCoordinator.kt not found"
+          fi
+
+          echo "--- JIT result declarations and references ---"
+          grep -RInE 'NxNativeJitResult|NativeJit.*Result|Jit.*Result|class .*Jit|data class .*Jit|typealias .*Jit|interface .*Jit' \
+            "$SOURCE_DIR" \
+            --include='*.kt' --include='*.java' --include='*.h' --include='*.hpp' --include='*.cpp' --include='*.c' \
+            || true
+
+          echo "--- Related native/runtime source files ---"
+          find "$SOURCE_DIR" -type f \
+            \( -iname '*jit*' -o -iname '*native*' -o -iname '*runtime*' \) \
+            \( -name '*.kt' -o -name '*.java' -o -name '*.h' -o -name '*.hpp' -o -name '*.cpp' -o -name '*.c' \) \
+            -print | sort | head -200
+
       - name: Compile debug APK
         shell: bash
         run: |
