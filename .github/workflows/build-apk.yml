@@ -23,7 +23,7 @@ jobs:
 
     env:
       SOURCE_ZIP: nexus-3-de-dez-de-2026-21-24-58.zip
-      SOURCE_DIR: ${{ runner.temp }}/nexus-source
+      SOURCE_DIR: /tmp/nexus-source
 
     steps:
       - name: Checkout repository
@@ -91,9 +91,9 @@ jobs:
 
       - name: Compile debug APK
         shell: bash
-        working-directory: ${{ steps.source.outputs.gradle_dir }}
         run: |
           set -euo pipefail
+          cd "${{ steps.source.outputs.gradle_dir }}"
           ./gradlew --version
           ./gradlew --no-daemon --stacktrace assembleDebug
 
