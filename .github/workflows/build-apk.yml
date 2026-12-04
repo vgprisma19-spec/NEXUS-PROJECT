@@ -91,7 +91,7 @@ jobs:
 
           indent = match.group(1) + "    "
           insert_at = match.end()
-          source = source[:insert_at] + "\\n" + indent + "gradlePluginPortal()" + source[insert_at:]
+          source = source[:insert_at] + "\n" + indent + "gradlePluginPortal()" + source[insert_at:]
           path.write_text(source, encoding="utf-8")
           print(f"Added gradlePluginPortal() to the first repositories block in {path}")
           PY
