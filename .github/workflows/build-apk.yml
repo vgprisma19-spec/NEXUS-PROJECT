@@ -1,14 +1,13 @@
 name: Build NEXUS APK
 
-on:
+'on':
   push:
     branches:
       - main
     paths:
       - "nexus-3-de-dez-de-2026-21-24-58.zip"
       - ".github/workflows/build-apk.yml"
-  workflow_dispatch:
-
+  workflow_dispatch: {}
 permissions:
   contents: read
 
